@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Cigarette Stock Tracker</title>
+<style>
+ body{font-family:Arial;margin:20px;background:#f4f4f4;}
+ h2{margin-top:30px;}
+ .list, .collected{background:#fff;padding:15px;border-radius:10px;
+      box-shadow:0 2px 5px rgba(0,0,0,0.1);}
+ button{padding:10px 15px;margin-top:15px;border:none;border-radius:8px;
+        background:#d9534f;color:#fff;font-size:16px;width:100%;}
+ .item{padding:12px;margin:6px 0;background:#e9ecef;border-radius:8px;
+       cursor:pointer;}
+ @media(max-width:600px){body{margin:10px;}}
+</style>
+</head>
+<body>
+
+<h2>Available Stock</h2>
+<div id="mainList" class="list"></div>
+
+<h2>Collected</h2>
+<div id="collectedList" class="collected"></div>
+
+<button onclick="resetList()">Reset</button>
+
+<script>
+const brands=[
+ "Mayfair 100s Superkings Original","JPS Red 100","JPS Blue 20",
+ "JPS Blue 25","JPS Blue 30","JPS Blue 100","Rothmans 20",
+ "Amber Leaf ORG BOX","Amber Leaf ORG Pouch","JPS Blue Pouch",
+ "JPS Silver Pouch"
+];
+
+let collected = JSON.parse(localStorage.getItem("collected")) || [];
+
+function render(){
+ document.getElementById("mainList").innerHTML = brands
+   .filter(b=>!collected.includes(b))
+   .map(b=>`<div class='item' onclick='collect("${b}")'>${b}</div>`).join("");
+
+ document.getElementById("collectedList").innerHTML = collected
+   .map(b=>`<div class='item'>${b}</div>`).join("");
+}
+
+function collect(b){
+ if(!collected.includes(b)) collected.push(b);
+ localStorage.setItem("collected", JSON.stringify(collected));
+ render();
+}
+
+function resetList(){
+ localStorage.removeItem("collected");
+ collected=[];
+ render();
+}
+
+render();
+</script>
+
+</body>
+</html>
